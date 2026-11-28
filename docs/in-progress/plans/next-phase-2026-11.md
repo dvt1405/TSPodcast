@@ -50,7 +50,7 @@ Thứ tự đề xuất: 2.7, 2.3, 2.8 (nhanh, cùng một bản 1.2) → 2.1 + 
 | 3.1 | **Bật IAP cùng lúc 2 nền tảng**: (a) owner xong Paid Apps Agreement + thuế; (b) ảnh review paywall cho 3 sản phẩm ASC (bật paywall trong bản Debug để chụp); (c) tạo trên Play Console: subscription `premium` (base plan `monthly` 29.000₫, `yearly` 249.000₫ + offer dùng thử 7 ngày) và one-time `remove_ads_lifetime` 499.000₫; (d) mua thử sandbox/test track; (e) RC `iap_enabled=true` | Owner (a), agent (b–e) | M |
 | 3.2 | Lối vào paywall và nhắc nâng cấp (`iap_upsell_*` trong kế hoạch ads §5.5), phễu analytics `paywall_view` → `purchase` | Agent | S–M |
 | 3.3 | Ad unit riêng cho từng placement Player (báo cáo, price floor) — tuỳ chọn | Owner tạo trên AdMob, agent điền RC | S |
-| 3.4 | Đưa bộ lọc cờ bạc theo thương hiệu + host (đang có ở web cũ, đã bỏ) vào `shared/BlacklistFilters` và Android, vì RC chỉ so khớp `contains` từ khoá | Agent | S |
+| 3.4 | ~~Đưa bộ lọc cờ bạc theo thương hiệu + host (đang có ở web cũ, đã bỏ) vào `shared/BlacklistFilters` và Android~~ — xong 29/11: `GamblingSpam` (shared + `podcasts`), áp cho tên, tác giả, host ở trending, search, nhạc, live, deep link, news; bỏ cụm "bet", "lo de", "ca do" để không chặn nhầm nội dung nước ngoài | Agent | S |
 | 3.5 | Tăng giá cho người đăng ký mới khi có quyền lợi mới (tải offline, AI, đồng bộ) — theo kế hoạch ads §5.2 | Owner quyết | — |
 
 ## 3b. P1 — tăng trưởng: "Thịnh hành" + tab "Lướt" (thêm 17/11/2026)

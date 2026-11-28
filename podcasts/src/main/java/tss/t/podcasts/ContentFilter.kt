@@ -34,6 +34,9 @@ class ContentFilter @Inject constructor(
         if (feedId != null && (blacklist.isInBlacklist(feedId.toString()) || prefs.isHidden(feedId))) return false
         if (blacklist.isContainKeywordsBlacklist(title) || blacklist.isContainKeywordsBlacklist(description, false)) return false
         if (blacklist.isBlockedHost(url) || blacklist.isBlockedAuthor(author)) return false
+        // Casino spam the remote keyword list misses (brands, "game bài", casino hosts).
+        if (GamblingSpam.looksLikeGambling(title) || GamblingSpam.looksLikeGambling(author)) return false
+        if (GamblingSpam.hostLooksLikeGambling(url)) return false
         return allowExplicit || !explicit
     }
 

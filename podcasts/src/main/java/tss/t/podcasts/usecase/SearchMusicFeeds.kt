@@ -45,7 +45,9 @@ class SearchMusicFeeds @Inject constructor(
             if (state !is TSDataState.Success) return@let state
             val list = state.data.feeds.filter { feed ->
                 !(blacklist.isInBlacklist(feed.id.toString())
-                        || blacklist.isContainKeywordsBlacklist(feed.title))
+                        || blacklist.isContainKeywordsBlacklist(feed.title)
+                        || tss.t.podcasts.GamblingSpam.looksLikeGambling(feed.title)
+                        || tss.t.podcasts.GamblingSpam.hostLooksLikeGambling(feed.url))
             }
             TSDataState.Success(
                 state.data.copy(

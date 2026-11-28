@@ -69,7 +69,10 @@ class GetTrendingPodcasts @Inject constructor(
                     val result = it.data.items.filter {
                         !(blacklistRepositoryImpl.isInBlacklist(it.id.toString())
                                 || blacklistRepositoryImpl.isInBlacklist(it.feedId.toString())
-                                || blacklistRepositoryImpl.isContainKeywordsBlacklist(it.title))
+                                || blacklistRepositoryImpl.isContainKeywordsBlacklist(it.title)
+                                || tss.t.podcasts.GamblingSpam.looksLikeGambling(it.title)
+                                || tss.t.podcasts.GamblingSpam.looksLikeGambling(it.feedTitle)
+                                || tss.t.podcasts.GamblingSpam.hostLooksLikeGambling(it.link))
                                 && tss.t.podcasts.LanguageMatch.titleFits(it.title, code)
                     }
                     if (cat.isNullOrEmpty()) {
