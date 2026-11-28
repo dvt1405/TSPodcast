@@ -85,14 +85,15 @@
                 <action android:name="android.media.browse.MediaBrowserService" />
             </intent-filter>
         </service>
-        <!-- Android Auto: this app is a media app (res/xml/automotive_app_desc.xml). -->
-        <meta-data
-            android:name="com.google.android.gms.car.application"
-            android:resource="@xml/automotive_app_desc" />
-        <!-- Small icon Android Auto uses for this app's notifications. -->
-        <meta-data
-            android:name="com.google.android.gms.car.notification.SmallIcon"
-            android:resource="@drawable/ic_stat_tspodcast" />
+        <!--
+            Android Auto is NOT declared yet (no com.google.android.gms.car.application
+            meta-data): Play's car review rejected the 2026-11-23 update ("app crashes" on
+            Android Auto) because the declaration shipped before the DHU test (M1). Put back
+            both entries below only with the Android Auto opt-in (M4), after M1 passes:
+              com.google.android.gms.car.application → @xml/automotive_app_desc
+              com.google.android.gms.car.notification.SmallIcon → @drawable/ic_stat_tspodcast
+            See docs/planned/plans/android-auto.md.
+        -->
         <!-- Brand status-bar silhouette for FCM pushes (sharedFirebase defaults to ic_heart). -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
