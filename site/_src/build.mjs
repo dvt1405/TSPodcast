@@ -18,7 +18,7 @@ const ORIGIN = 'https://tspodcast.web.app';
 const PLAY = 'https://play.google.com/store/apps/details?id=tss.t.podcast';
 const APP_STORE = 'https://apps.apple.com/vn/app/id6834456695';
 const EMAIL = 'admin@tuandv.me';
-const UPDATED = '2026-11-14';
+const UPDATED = '2026-11-28';
 const DEFAULT_UTM = 'utm_source=website&utm_medium=landing';
 
 // Links work without JavaScript and already carry the default campaign values.
@@ -64,7 +64,10 @@ const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const playIcon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>';
 
 // ---------------------------------------------------------------- content
-const FEATURES = {
+// Every landing string exists in vi and en. The en home (/en) targets searches outside Vietnam, so
+// radio is described as Vietnamese radio and never leads (same rule as the Play listings, see
+// docs/done/store/play-listing-aso.md §9).
+const FEATURES_VI = {
   // Four short items per card so every card in a row reads the same way.
   podcast: { icon: 'mic', title: 'Podcast Việt và thế giới', items: [
     'Podcast thịnh hành, ưu tiên chương trình tiếng Việt',
@@ -104,7 +107,46 @@ const FEATURES = {
   ] },
 };
 
-const SHOTS = [
+const FEATURES_EN = {
+  podcast: { icon: 'mic', title: 'Podcasts from everywhere', items: [
+    'Trending shows in your language and in English',
+    'Over 100 topics for personal picks',
+    'Search by show name or keyword',
+    'Live podcasts: tune in to episodes airing now',
+  ] },
+  radio: { icon: 'radio', title: 'Vietnamese radio', items: [
+    'Live radio channels from Vietnam',
+    'Tap a channel to start playing',
+    'Keeps playing with the screen off',
+    'Available in the Android app',
+  ] },
+  music: { icon: 'music', title: 'Open music library', items: [
+    'Music released by independent artists',
+    'Podcasting 2.0 feeds from Podcast Index',
+    'A Music filter right in search',
+    'Background play and controls, like podcasts',
+  ] },
+  player: { icon: 'timer', title: 'Listen your way', items: [
+    'Playback speed from 0.5× to 3.0×, saved per show',
+    'Sleep timer by minutes or at the end of an episode',
+    'Skip back 15 seconds, forward 30 seconds',
+    'Picks up where you left off',
+  ] },
+  background: { icon: 'phone', title: 'Background audio', items: [
+    'Keeps playing with the screen off or in other apps',
+    'Controls on the lock screen and Bluetooth headphones',
+    'Mini player while you browse',
+    'Tap the heart to keep favourite episodes together',
+  ] },
+  safety: { icon: 'shield', title: 'Safer listening', items: [
+    'Hide content meant for adults',
+    'Hide shows you do not want to see',
+    'Report content from inside the app',
+    'Blocklist for spam and gambling shows',
+  ] },
+};
+
+const SHOTS_VI = [
   ['01', 'Podcast Việt và thế giới mỗi ngày: màn hình Khám phá với chương trình thịnh hành'],
   ['02', 'Radio online, chạm là nghe: danh sách kênh phát thanh trực tiếp'],
   ['03', 'Tắt màn hình vẫn nghe tiếp: trình phát đang phát một tập truyện cổ tích'],
@@ -113,7 +155,17 @@ const SHOTS = [
   ['06', 'Gom tập yêu thích về một chỗ: màn hình Yêu thích'],
 ];
 
-const FAQ = [
+// The screenshots show the Vietnamese interface; the alt text says so.
+const SHOTS_EN = [
+  ['01', 'Discover screen with trending podcasts (Vietnamese interface)'],
+  ['02', 'Live Vietnamese radio channels, tap to listen'],
+  ['03', 'Player keeps going with the screen off, playing a story episode'],
+  ['04', 'Search results for a business topic'],
+  ['05', 'Open music library with artist feeds and Live Podcasts'],
+  ['06', 'Favourite episodes kept in one place'],
+];
+
+const FAQ_VI = [
   ['TSPodcast có mất phí không?',
     `Không. TSPodcast miễn phí: bạn tải app trên Google Play hoặc App Store và nghe mà không phải trả tiền.`],
   ['Tôi có cần tạo tài khoản không?',
@@ -128,20 +180,90 @@ const FAQ = [
     `Bạn có thể báo cáo nội dung hoặc ẩn chương trình ngay trong app, và bật tuỳ chọn ẩn nội dung dành cho người lớn trong Cài đặt. Yêu cầu gỡ nội dung xin gửi tới <a href="mailto:${EMAIL}">${EMAIL}</a>.`],
 ];
 
+const FAQ_EN = [
+  ['Is TSPodcast free?',
+    'Yes. Download it from Google Play or the App Store and listen without paying.'],
+  ['Do I need an account?',
+    'No. There is no sign-up or login. Your favourites, listening history, playback position and settings are stored on your phone.'],
+  ['Where do the podcasts, radio and music come from?',
+    'The podcast and music directory comes from Podcast Index, an open podcast directory. Audio streams straight from the servers of each show, and radio from the servers of each station. Content belongs to its creators. TSPodcast is an independent app, not affiliated with radio stations or podcast producers.'],
+  ['Which devices does it work on?',
+    `Android through Google Play and iPhone through the <a data-cta="faq-app-store" href="${esc(APP_STORE)}">App Store</a> (the iPhone app has no radio yet).`],
+  ['Does it keep playing with the screen off?',
+    'Yes. Audio keeps playing in the background when you lock the screen or open another app. Control it from the notification, the lock screen and Bluetooth headphones, and set a sleep timer by minutes or for the end of an episode.'],
+  ['What if I find inappropriate content?',
+    `Report the content or hide the show from inside the app, and turn on the option to hide adult content in Settings. Send takedown requests to <a href="mailto:${EMAIL}">${EMAIL}</a>.`],
+];
+
+const COPY = {
+  vi: {
+    features: FEATURES_VI, shots: SHOTS_VI, faq: FAQ_VI,
+    eyebrow: 'Thế giới trong tai bạn', ogTitle: 'TSPodcast: Thế giới trong tai bạn',
+    play: 'Tải trên Google Play', ios: 'Tải trên App Store',
+    note: 'Miễn phí trên Android và iPhone', radioNote: ' (radio hiện chỉ có trên Android)',
+    nowPlaying: 'Podcast · Radio · Nhạc',
+    fKicker: 'Tính năng', fTitle: 'Podcast, radio và audio gọn trong một app',
+    fSub: 'Một trình phát quen thuộc cho mọi thứ bạn nghe. Giao diện tiếng Việt, chạm là nghe.',
+    sKicker: 'Hình ảnh', sTitle: 'Xem TSPodcast trên điện thoại',
+    freeTitle: 'Miễn phí, không cần tài khoản',
+    freeText: 'Tải về, mở app và nghe. Bạn không phải đăng ký, không phải nhập email hay số điện thoại.',
+    freeList: [
+      '<strong>Miễn phí.</strong> Tải và dùng mọi tính năng mà không phải trả tiền.',
+      '<strong>Không cần đăng ký.</strong> Danh sách yêu thích, lịch sử và vị trí đang nghe được lưu ngay trên máy của bạn.',
+      '<strong>Bạn quyết định.</strong> Chọn có chia sẻ thống kê sử dụng và báo lỗi hay không ngay lần mở app đầu tiên, đổi lại bất cứ lúc nào trong Cài đặt.',
+      '<strong>Tiếng Việt.</strong> Giao diện tiếng Việt, ưu tiên chương trình tiếng Việt.',
+    ],
+    faqKicker: 'Hỏi đáp', faqTitle: 'Câu hỏi thường gặp',
+    faqSub: `Chưa thấy câu trả lời? Gửi email tới <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+  },
+  en: {
+    features: FEATURES_EN, shots: SHOTS_EN, faq: FAQ_EN,
+    eyebrow: 'The world in your ears', ogTitle: 'TSPodcast: The world in your ears',
+    play: 'Get it on Google Play', ios: 'Download on the App Store',
+    note: 'Free on Android and iPhone', radioNote: '',
+    nowPlaying: 'Podcasts · Radio · Music',
+    fKicker: 'Features', fTitle: 'Podcasts, radio and music in one audio app',
+    fSub: 'One familiar player for everything you listen to. Available in 15 languages.',
+    sKicker: 'Screenshots', sTitle: 'TSPodcast on your phone',
+    freeTitle: 'Free, no account needed',
+    freeText: 'Download, open the app and listen. No sign-up, no email, no phone number.',
+    freeList: [
+      '<strong>Free.</strong> Every feature, without paying.',
+      '<strong>No sign-up.</strong> Favourites, history and playback position stay on your device.',
+      '<strong>Your choice.</strong> Decide on the first launch whether to share usage statistics and crash reports, and change it any time in Settings.',
+      '<strong>15 languages.</strong> The app speaks your language and lists shows in your language and in English.',
+    ],
+    faqKicker: 'FAQ', faqTitle: 'Frequently asked questions',
+    faqSub: `Did not find your answer? Email <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+  },
+};
+
+// Home pages in both languages point to each other.
+const HOME_ALTERNATES = [['vi', '/'], ['en', '/en'], ['x-default', '/']];
+
 // Landing pages. Variants for campaigns live under /l/ (noindex, canonical = home).
 // To add one: copy an entry, change path/copy/hero, run the script, add nothing to sitemap.xml.
 const LANDINGS = [
   {
-    file: 'index.html', path: '/', index: true,
-    title: 'TSPodcast: Nghe podcast tiếng Việt, radio online miễn phí',
-    description: 'Ứng dụng miễn phí trên Android và iPhone để nghe podcast tiếng Việt và quốc tế, kho nhạc mở và radio online. Không cần tài khoản. Thế giới trong tai bạn.',
-    h1: 'Nghe podcast tiếng Việt, radio online và nhạc miễn phí',
-    lead: 'TSPodcast gom podcast Việt và thế giới, kênh phát thanh trực tiếp và kho nhạc mở vào một ứng dụng. Mở ra là nghe, không cần tài khoản.',
+    file: 'index.html', path: '/', index: true, lang: 'vi',
+    title: 'TSPodcast: Nghe podcast, radio online, audio miễn phí',
+    description: 'App nghe podcast tiếng Việt và quốc tế, radio online, nhạc và audio miễn phí trên Android, iPhone. Phát nền, hẹn giờ tắt, không cần tài khoản.',
+    h1: 'Nghe podcast, radio online và audio tiếng Việt miễn phí',
+    lead: 'TSPodcast là app nghe podcast và audio: chương trình Việt và thế giới, kênh phát thanh trực tiếp, podcast kể chuyện và kho nhạc mở trong một ứng dụng. Mở ra là nghe, không cần tài khoản.',
     hero: ['01', 'Màn hình Khám phá của TSPodcast với mục Podcasts thịnh hành và Kho nhạc'],
     features: ['podcast', 'radio', 'music', 'player', 'background', 'safety'],
   },
   {
-    file: 'l/radio.html', path: '/l/radio', index: false,
+    file: 'en/index.html', path: '/en', index: true, lang: 'en',
+    title: 'TSPodcast: Free Podcast Player and Audio App',
+    description: 'Listen to podcasts in your language and in English, open music and Vietnamese radio. Sleep timer, playback speed, background play. No account.',
+    h1: 'A free podcast player for everything you listen to',
+    lead: 'Trending podcasts by topic, an open music library and live Vietnamese radio in one audio app, with a sleep timer, playback speed and resume. Open it and listen, no account needed.',
+    hero: ['01', 'TSPodcast Discover screen with trending podcasts and the music library'],
+    features: ['podcast', 'player', 'background', 'music', 'safety', 'radio'],
+  },
+  {
+    file: 'l/radio.html', path: '/l/radio', index: false, lang: 'vi',
     title: 'Nghe radio online miễn phí trên điện thoại | TSPodcast',
     description: 'Nghe kênh phát thanh trực tiếp, podcast tiếng Việt và nhạc trong một ứng dụng Android miễn phí. Chạm là phát, không cần tài khoản.',
     h1: 'Nghe radio online miễn phí, chạm là phát',
@@ -150,7 +272,7 @@ const LANDINGS = [
     features: ['radio', 'background', 'player', 'podcast', 'music', 'safety'],
   },
   {
-    file: 'l/podcast.html', path: '/l/podcast', index: false,
+    file: 'l/podcast.html', path: '/l/podcast', index: false, lang: 'vi',
     title: 'Nghe podcast tiếng Việt miễn phí mỗi ngày | TSPodcast',
     description: 'Podcast tiếng Việt và quốc tế thịnh hành, gợi ý theo hơn 100 chủ đề bạn chọn, nghe nền khi tắt màn hình. Ứng dụng miễn phí trên Android và iPhone.',
     h1: 'Nghe podcast tiếng Việt mỗi ngày, miễn phí',
@@ -243,11 +365,12 @@ ${(p.jsonld || []).map(ld).join('\n')}
 
 function header(lang, landing) {
   const t = T[lang];
-  const base = landing ? '' : '/';
+  const home = lang === 'en' ? '/en' : '/';
+  const base = landing ? '' : home;
   return `<a class="skip" href="#main">${t.skip}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="${t.home}"><img src="/assets/img/tspodcast-lockup-horizontal-dark.svg" alt="TSPodcast" width="165" height="44"></a>
+    <a class="brand" href="${home}" aria-label="${t.home}"><img src="/assets/img/tspodcast-lockup-horizontal-dark.svg" alt="TSPodcast" width="165" height="44"></a>
     <nav class="site-nav" aria-label="${t.nav}">
       <a class="nav-link" href="${base}#tinh-nang">${t.features}</a>
       <a class="nav-link" href="${base}#hinh-anh">${t.shots}</a>
@@ -259,13 +382,46 @@ function header(lang, landing) {
 }
 
 function footer(lang) {
-  const en = lang === 'en';
-  return `<footer class="site-footer"${en ? ' lang="vi"' : ''}>
+  if (lang === 'en') {
+    return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand-col">
+        <a class="logo" href="/en" aria-label="TSPodcast home"><img src="/assets/img/tspodcast-lockup-horizontal-dark.svg" alt="TSPodcast" width="150" height="40" loading="lazy"></a>
+        <p>The world in your ears. Podcasts, music and radio, free.</p>
+      </div>
+      <div>
+        <h2>Listen and download</h2>
+        <ul>
+          <li><a id="cta-footer-play" data-cta="footer-play" href="${esc(playHref)}">Get it on Google Play</a></li>
+          <li><a id="cta-footer-ios" data-cta="footer-app-store" href="${esc(APP_STORE)}">Download on the App Store</a></li>
+          <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/en/privacy">Privacy Policy</a></li>
+          <li><a href="/en/terms">Terms of Service</a></li>
+          <li><a href="/en/delete-data">Delete your data</a></li>
+          <li><a href="/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p>Independent app: TSPodcast is not affiliated with radio stations or podcast producers. Podcast and music content belongs to its creators; directory data is provided by Podcast Index.</p>
+      <p>Google Play is a trademark of Google LLC.</p>
+      <p>© 2026 TSPodcast</p>
+    </div>
+  </div>
+</footer>`;
+  }
+  return `<footer class="site-footer">
   <div class="wrap">
     <div class="cols">
       <div class="brand-col">
         <a class="logo" href="/" aria-label="TSPodcast, trang chủ"><img src="/assets/img/tspodcast-lockup-horizontal-dark.svg" alt="TSPodcast" width="150" height="40" loading="lazy"></a>
-        <p>Thế giới trong tai bạn. Nghe podcast, radio online và nhạc miễn phí.</p>
+        <p>Thế giới trong tai bạn. Nghe podcast, radio online và audio miễn phí.</p>
       </div>
       <div>
         <h2>Nghe và tải</h2>
@@ -281,8 +437,7 @@ function footer(lang) {
           <li><a href="/privacy">Chính sách quyền riêng tư</a></li>
           <li><a href="/terms">Điều khoản sử dụng</a></li>
           <li><a href="/delete-data">Xoá dữ liệu</a></li>
-          <li><a href="/en/privacy" lang="en" hreflang="en">Privacy Policy (English)</a></li>
-          <li><a href="/en/terms" lang="en" hreflang="en">Terms of Service (English)</a></li>
+          <li><a href="/en" lang="en" hreflang="en">English</a></li>
         </ul>
       </div>
     </div>
@@ -296,8 +451,8 @@ function footer(lang) {
 }
 
 // ---------------------------------------------------------------- landing
-function featureCard(key) {
-  const f = FEATURES[key];
+function featureCard(lang, key) {
+  const f = COPY[lang].features[key];
   return `<li class="card lift" data-reveal><div class="icon">${icon(f.icon)}</div><h3>${f.title}</h3><ul class="ticks">${f.items.map((i) => `<li>${i}</li>`).join('')}</ul></li>`;
 }
 
@@ -305,54 +460,58 @@ const ORG = { '@type': 'Organization', '@id': `${ORIGIN}/#organization`, name: '
   logo: `${ORIGIN}/icon-512.png`, email: EMAIL, sameAs: [PLAY, APP_STORE] };
 
 function landingJsonLd(v) {
+  const c = COPY[v.lang];
+  const page = ORIGIN + (v.path === '/' ? '/' : v.path);
   return [{
     '@context': 'https://schema.org',
     '@graph': [
       ORG,
-      { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'TSPodcast', inLanguage: 'vi',
+      { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'TSPodcast', inLanguage: ['vi', 'en'],
         publisher: { '@id': `${ORIGIN}/#organization` } },
-      { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#app`, name: 'TSPodcast', url: `${ORIGIN}/`,
+      { '@type': 'SoftwareApplication', '@id': `${page}#app`, name: 'TSPodcast', url: page,
         description: v.description, operatingSystem: 'Android, iOS', applicationCategory: 'MultimediaApplication',
-        inLanguage: 'vi', isAccessibleForFree: true, downloadUrl: PLAY, installUrl: PLAY,
+        applicationSubCategory: 'Podcast player', inLanguage: v.lang, isAccessibleForFree: true,
+        downloadUrl: PLAY, installUrl: PLAY,
         image: `${ORIGIN}/assets/img/og-image.png`,
-        screenshot: SHOTS.map(([n]) => `${ORIGIN}/assets/screens/${n}.webp`),
-        featureList: Object.values(FEATURES).map((f) => f.title),
+        screenshot: c.shots.map(([n]) => `${ORIGIN}/assets/screens/${n}.webp`),
+        featureList: Object.values(c.features).map((f) => f.title),
         publisher: { '@id': `${ORIGIN}/#organization` },
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' } },
-      { '@type': 'FAQPage', '@id': `${ORIGIN}/#faq`, inLanguage: 'vi',
-        mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: v.lang === 'vi' ? 'VND' : 'USD' } },
+      { '@type': 'FAQPage', '@id': `${page}#faq`, inLanguage: v.lang,
+        mainEntity: c.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
     ],
   }];
 }
 
 function landing(v) {
   const [heroN, heroAlt] = v.hero;
+  const c = COPY[v.lang];
   const p = {
-    lang: 'vi', path: v.path, canonical: v.index ? v.path : '/', noindex: !v.index,
-    title: v.title, description: v.description, ogTitle: v.index ? 'TSPodcast: Thế giới trong tai bạn' : v.title,
-    alternates: v.index ? [['vi', '/'], ['x-default', '/']] : [],
+    lang: v.lang, path: v.path, canonical: v.index ? v.path : '/', noindex: !v.index,
+    title: v.title, description: v.description, ogTitle: v.index ? c.ogTitle : v.title,
+    alternates: v.index ? HOME_ALTERNATES : [],
     preloadImage: `/assets/screens/${heroN}.webp`,
     jsonld: v.index ? landingJsonLd(v) : [],
   };
   return `${head(p)}
 <body>
-${header('vi', true)}
+${header(v.lang, true)}
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="hero-eyebrow"><span class="on-air" aria-hidden="true"></span>Thế giới trong tai bạn</p>
+        <p class="hero-eyebrow"><span class="on-air" aria-hidden="true"></span>${c.eyebrow}</p>
         <h1 id="hero-title">${v.h1}</h1>
         <p class="lead">${v.lead}</p>
         <div class="btn-row">
-          <a class="btn btn-coral" id="cta-hero-play" data-cta="hero-play" href="${esc(playHref)}">${playIcon}Tải trên Google Play</a>
-          <a class="btn btn-coral" id="cta-hero-ios" data-cta="hero-app-store" href="${esc(APP_STORE)}">${icon('phone')}Tải trên App Store</a>
+          <a class="btn btn-coral" id="cta-hero-play" data-cta="hero-play" href="${esc(playHref)}">${playIcon}${c.play}</a>
+          <a class="btn btn-coral" id="cta-hero-ios" data-cta="hero-app-store" href="${esc(APP_STORE)}">${icon('phone')}${c.ios}</a>
         </div>
-        <p class="note">Miễn phí trên Android và iPhone${v.path === '/l/radio' ? ' (radio hiện chỉ có trên Android)' : ''}.</p>
+        <p class="note">${c.note}${v.path === '/l/radio' ? c.radioNote : ''}.</p>
       </div>
       <div class="hero-art">
         <img src="/assets/screens/${heroN}.webp" width="540" height="960" fetchpriority="high" alt="${esc(heroAlt)}">
-        <div class="now-playing" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i></span>Podcast · Radio · Nhạc</div>
+        <div class="now-playing" aria-hidden="true"><span class="eq"><i></i><i></i><i></i><i></i></span>${c.nowPlaying}</div>
       </div>
     </div>
   </section>
@@ -360,12 +519,12 @@ ${header('vi', true)}
   <section class="section" id="tinh-nang" aria-labelledby="features-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="kicker">Tính năng</p>
-        <h2 id="features-title">Podcast, radio và nhạc gọn trong một app</h2>
-        <p>Một trình phát quen thuộc cho mọi thứ bạn nghe. Giao diện tiếng Việt, chạm là nghe.</p>
+        <p class="kicker">${c.fKicker}</p>
+        <h2 id="features-title">${c.fTitle}</h2>
+        <p>${c.fSub}</p>
       </div>
       <ul class="features">
-        ${v.features.map(featureCard).join('\n        ')}
+        ${v.features.map((k) => featureCard(v.lang, k)).join('\n        ')}
       </ul>
     </div>
   </section>
@@ -373,11 +532,11 @@ ${header('vi', true)}
   <section class="section section-alt" id="hinh-anh" aria-labelledby="shots-title">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <p class="kicker">Hình ảnh</p>
-        <h2 id="shots-title">Xem TSPodcast trên điện thoại</h2>
+        <p class="kicker">${c.sKicker}</p>
+        <h2 id="shots-title">${c.sTitle}</h2>
       </div>
       <ul class="shots" data-reveal>
-        ${SHOTS.map(([n, alt]) => `<li><img src="/assets/screens/${n}.webp" srcset="/assets/screens/${n}-300.webp 300w, /assets/screens/${n}.webp 540w" sizes="(min-width: 1024px) 180px, 196px" width="540" height="960" loading="lazy" decoding="async" alt="${esc(alt)}"></li>`).join('\n        ')}
+        ${c.shots.map(([n, alt]) => `<li><img src="/assets/screens/${n}.webp" srcset="/assets/screens/${n}-300.webp 300w, /assets/screens/${n}.webp 540w" sizes="(min-width: 1024px) 180px, 196px" width="540" height="960" loading="lazy" decoding="async" alt="${esc(alt)}"></li>`).join('\n        ')}
       </ul>
     </div>
   </section>
@@ -385,18 +544,15 @@ ${header('vi', true)}
   <section class="section" id="mien-phi" aria-labelledby="free-title">
     <div class="wrap free">
       <div class="free-panel" data-reveal>
-        <h2 id="free-title">Miễn phí, không cần tài khoản</h2>
-        <p>Tải về, mở app và nghe. Bạn không phải đăng ký, không phải nhập email hay số điện thoại.</p>
+        <h2 id="free-title">${c.freeTitle}</h2>
+        <p>${c.freeText}</p>
         <div class="btn-row">
-          <a class="btn btn-coral" id="cta-free-play" data-cta="free-play" href="${esc(playHref)}">${playIcon}Tải trên Google Play</a>
-          <a class="btn btn-coral" id="cta-free-ios" data-cta="free-app-store" href="${esc(APP_STORE)}">${icon('phone')}Tải trên App Store</a>
+          <a class="btn btn-coral" id="cta-free-play" data-cta="free-play" href="${esc(playHref)}">${playIcon}${c.play}</a>
+          <a class="btn btn-coral" id="cta-free-ios" data-cta="free-app-store" href="${esc(APP_STORE)}">${icon('phone')}${c.ios}</a>
         </div>
       </div>
       <ul class="free-list card" data-reveal>
-        <li><span><strong>Miễn phí.</strong> Tải và dùng mọi tính năng mà không phải trả tiền.</span></li>
-        <li><span><strong>Không cần đăng ký.</strong> Danh sách yêu thích, lịch sử và vị trí đang nghe được lưu ngay trên máy của bạn.</span></li>
-        <li><span><strong>Bạn quyết định.</strong> Chọn có chia sẻ thống kê sử dụng và báo lỗi hay không ngay lần mở app đầu tiên, đổi lại bất cứ lúc nào trong Cài đặt.</span></li>
-        <li><span><strong>Tiếng Việt.</strong> Giao diện tiếng Việt, ưu tiên chương trình tiếng Việt.</span></li>
+        ${c.freeList.map((t) => `<li><span>${t}</span></li>`).join('\n        ')}
       </ul>
     </div>
   </section>
@@ -404,17 +560,17 @@ ${header('vi', true)}
   <section class="section" id="hoi-dap" aria-labelledby="faq-title">
     <div class="wrap faq-layout">
       <div class="section-head" data-reveal>
-        <p class="kicker">Hỏi đáp</p>
-        <h2 id="faq-title">Câu hỏi thường gặp</h2>
-        <p>Chưa thấy câu trả lời? Gửi email tới <a href="mailto:${EMAIL}">${EMAIL}</a>.</p>
+        <p class="kicker">${c.faqKicker}</p>
+        <h2 id="faq-title">${c.faqTitle}</h2>
+        <p>${c.faqSub}</p>
       </div>
       <div class="faq">
-        ${FAQ.map(([q, a]) => `<details class="card" data-reveal><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
+        ${c.faq.map(([q, a]) => `<details class="card" data-reveal><summary>${q}</summary><p>${a}</p></details>`).join('\n        ')}
       </div>
     </div>
   </section>
 </main>
-${footer('vi')}
+${footer(v.lang)}
 <script>${CAMPAIGN_JS}</script>
 <script>${REVEAL_JS}</script>
 </body>
@@ -428,7 +584,8 @@ function doc(d, lang) {
   const other = d[lang === 'vi' ? 'en' : 'vi'];
   const t = T[lang];
   const content = readFileSync(join(SRC, 'content', `${d.key}.${lang}.html`), 'utf8').trim();
-  const homeUrl = `${ORIGIN}/`;
+  const homePath = lang === 'en' ? '/en' : '/';
+  const homeUrl = ORIGIN + homePath;
   const p = {
     lang, path: page.path, title: page.title, description: page.description,
     alternates: [[lang, page.path], [lang === 'vi' ? 'en' : 'vi', other.path], ['x-default', d.vi.path]],
@@ -453,7 +610,7 @@ ${header(lang, false)}
 <main id="main" class="doc">
   <div class="wrap doc-grid">
     <header class="doc-head">
-      <nav class="crumbs" aria-label="${t.crumbs}"><ol><li><a href="/">${t.homeCrumb}</a></li><li aria-current="page">${page.crumb}</li></ol></nav>
+      <nav class="crumbs" aria-label="${t.crumbs}"><ol><li><a href="${homePath}">${t.homeCrumb}</a></li><li aria-current="page">${page.crumb}</li></ol></nav>
 ${docHead}
     </header>
     <aside class="doc-toc">
@@ -535,17 +692,27 @@ write('open.html', openInApp());
 
 const urls = [
   ['/', '1.0'],
+  ['/en', '0.8'],
   ...DOCS.flatMap((d) => [[d.vi.path, '0.3'], [d.en.path, '0.2']]),
 ];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map(([path, prio]) => {
   const d = DOCS.find((x) => x.vi.path === path || x.en.path === path);
-  const alts = d ? [['vi', d.vi.path], ['en', d.en.path], ['x-default', d.vi.path]]
-    .map(([hl, p]) => `\n    <xhtml:link rel="alternate" hreflang="${hl}" href="${ORIGIN}${p}"/>`).join('') : '';
+  const set = d ? [['vi', d.vi.path], ['en', d.en.path], ['x-default', d.vi.path]]
+    : HOME_ALTERNATES.some(([, p]) => p === path) ? HOME_ALTERNATES : [];
+  const alts = set.map(([hl, p]) => `\n    <xhtml:link rel="alternate" hreflang="${hl}" href="${ORIGIN}${p}"/>`).join('');
   return `  <url>\n    <loc>${ORIGIN}${path}</loc>\n    <lastmod>${UPDATED}</lastmod>\n    <priority>${prio}</priority>${alts}\n  </url>`;
 }).join('\n')}
 </urlset>
+`);
+
+// The same files are served on podcast-25c93.web.app; the sitemap must name the canonical host,
+// since a sitemap on another host is ignored unless both are verified in Search Console.
+write('robots.txt', `User-agent: *
+Allow: /
+
+Sitemap: ${ORIGIN}/sitemap.xml
 `);
 
 for (const [name, js] of [['campaign', CAMPAIGN_JS], ['reveal', REVEAL_JS]]) {
