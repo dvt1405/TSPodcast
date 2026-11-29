@@ -24,6 +24,9 @@ import tss.t.shared.model.TrendingPodcastRes
  * carries: E1/E5 `url`, `enclosureUrl`, `author`; E2 `enclosureUrl` (a live item has no feed
  * URL); E6–E8 `url`, `originalUrl`, `author`, `ownerName`.
  *
+ * Every `isBlockedSource` also applies [GamblingSpam] (casino brands and phrases in titles and
+ * names, casino brands in hosts), which the Remote Config keyword list alone does not catch.
+ *
  * `count` always becomes the number of items left.
  */
 
@@ -73,23 +76,34 @@ internal fun Feed.isBlocked(blacklist: BlacklistRepository): Boolean =
         blacklist.isContainKeywordsBlacklist(title) ||
         isBlockedSource(blacklist)
 
-/** Feed URL, original URL (before a redirect), author or owner on the host/author lists. */
+/**
+ * Feed URL, original URL (before a redirect), author or owner on the host/author lists, or casino
+ * spam ([GamblingSpam]) in the title, author, owner or the feed/website host.
+ */
 internal fun Feed.isBlockedSource(blacklist: BlacklistRepository): Boolean =
     blacklist.isBlockedHost(url) ||
         blacklist.isBlockedHost(originalUrl) ||
         blacklist.isBlockedAuthor(author) ||
-        blacklist.isBlockedAuthor(ownerName)
+        blacklist.isBlockedAuthor(ownerName) ||
+        listOf(title, author, ownerName).any(GamblingSpam::looksLikeGambling) ||
+        listOf(url, originalUrl, link).any(GamblingSpam::hostLooksLikeGambling)
 
-/** Feed URL, enclosure URL or author of an E1/E5 podcast (or a saved one) on the lists. */
+/** Feed URL, enclosure URL or author of an E1/E5 podcast (or a saved one) on the lists, or spam. */
 internal fun Podcast.isBlockedSource(blacklist: BlacklistRepository): Boolean =
     blacklist.isBlockedHost(url) ||
         blacklist.isBlockedHost(enclosureUrl) ||
-        blacklist.isBlockedAuthor(author)
+        blacklist.isBlockedAuthor(author) ||
+        listOf(title, feedTitle, author).any(GamblingSpam::looksLikeGambling) ||
+        listOf(url, link).any(GamblingSpam::hostLooksLikeGambling)
 
-/** E2 items only carry the audio URL. */
+/** E2 items only carry the audio URL, the titles and the website. */
 internal fun LiveEpisode.isBlockedSource(blacklist: BlacklistRepository): Boolean =
-    blacklist.isBlockedHost(enclosureUrl)
+    blacklist.isBlockedHost(enclosureUrl) ||
+        listOf(title, feedTitle).any(GamblingSpam::looksLikeGambling) ||
+        GamblingSpam.hostLooksLikeGambling(link)
 
-/** Audio URL or feed URL of an episode (E12, deep links). */
+/** Audio URL or feed URL of an episode (E12, deep links), or casino spam in its title/hosts. */
 internal fun Episode.isBlockedSource(blacklist: BlacklistRepository): Boolean =
-    blacklist.isBlockedHost(enclosureUrl) || blacklist.isBlockedHost(feedUrl)
+    blacklist.isBlockedHost(enclosureUrl) || blacklist.isBlockedHost(feedUrl) ||
+        GamblingSpam.looksLikeGambling(title) ||
+        listOf(feedUrl, link).any(GamblingSpam::hostLooksLikeGambling)
