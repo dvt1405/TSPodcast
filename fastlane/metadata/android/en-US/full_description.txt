@@ -1,4 +1,4 @@
-TSPodcast helps you discover podcasts worth your time and listen the way you like. Trending shows, suggestions based on the topics you pick, and a player with speed control, sleep timer and resume, all without an account.
+TSPodcast is a podcast player and audio app that helps you discover podcasts worth your time and listen the way you like. Trending shows, suggestions based on the topics you pick, and a player with speed control, sleep timer and resume, all without an account.
 
 <b>Discover podcasts</b>
 • Trending podcasts in the language you choose, plus English, updated continuously from the open Podcast Index directory
@@ -12,7 +12,7 @@ TSPodcast helps you discover podcasts worth your time and listen the way you lik
 • Sleep timer: 5 to 60 minutes or at the end of the episode
 • Skip back 15 seconds and forward 30 seconds
 • Pick up every episode where you left off
-• Background playback with controls in the notification, on the lock screen and on Bluetooth headphones
+• Background audio playback with controls in the notification, on the lock screen and on Bluetooth headphones
 • Mini player while you keep browsing
 • App shortcuts: long-press the app icon to continue listening, pause or start a 30-minute sleep timer
 

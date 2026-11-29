@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://podcast-25c93.web.app/sitemap.xml
+Sitemap: https://tspodcast.web.app/sitemap.xml

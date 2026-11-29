@@ -1,8 +1,8 @@
-TSPodcast là ứng dụng nghe podcast tiếng Việt và quốc tế, nghe radio online và khám phá kho nhạc mở, gọn trong một app. Chọn chủ đề bạn thích, mở app là có chương trình hợp gu để nghe ngay, với trình phát chỉnh tốc độ, hẹn giờ tắt và nhớ chỗ đang nghe, không cần tài khoản.
+TSPodcast là ứng dụng nghe podcast và audio tiếng Việt, quốc tế, nghe radio online và khám phá kho nhạc mở, gọn trong một app. Chọn chủ đề bạn thích, mở app là có chương trình hợp gu để nghe ngay, với trình phát chỉnh tốc độ, hẹn giờ tắt và nhớ chỗ đang nghe, không cần tài khoản.
 
 <b>Khám phá podcast mỗi ngày</b>
 • Podcast thịnh hành bằng tiếng Việt và tiếng Anh, cập nhật liên tục từ thư mục mở Podcast Index
-• Chọn trong hơn 100 chủ đề (tin tức, kinh doanh, công nghệ, giáo dục, lịch sử, sức khoẻ, hài, thể thao, truyện…) để nhận gợi ý hợp gu
+• Chọn trong hơn 100 chủ đề (tin tức, kinh doanh, công nghệ, giáo dục, lịch sử, sức khoẻ, hài, thể thao, truyện audio…) để nhận gợi ý hợp gu
 • Tìm podcast theo tên chương trình hoặc từ khoá, chương trình tiếng Việt hiện trước
 • Tìm tập ngay trong một chương trình
 • Podcast live: nghe các tập đang phát trực tiếp
