@@ -1,6 +1,7 @@
 # Kế hoạch: TSPodcast chạy trên ô tô (Android Auto, sau đó Android Automotive OS)
 
 > **Trạng thái: Chưa làm phần chính** (2026-11-01) — đã có nền móng M0 (PR #56): `PlayerSessionService` thành `MediaLibraryService`, cây duyệt cơ bản (Tiếp tục nghe, Yêu thích, Thịnh hành, show → tập), tìm kiếm, phát bằng giọng nói, playback resumption, khai báo `automotive_app_desc.xml` và meta-data Android Auto.
+> **2026-11-29:** Play từ chối bản cập nhật ngày 23/11 vì "Auto App Quality Guidelines: App crashes" (app crash khi Google thử trên Android Auto). Nguyên nhân gốc: khai báo `com.google.android.gms.car.application` đã lên production từ M0, trước khi thử DHU (M1). Đã gỡ hai meta-data `gms.car` khỏi manifest (service, cây duyệt, resumption giữ nguyên). Chỉ khai báo lại ở M4, sau khi M1 qua hết checklist §11 và tìm ra crash.
 > Còn lại: thử trên DHU và xe thật (M1), ảnh bìa trong danh sách + đồng bộ UI điện thoại (M2), radio (M3), opt-in Android Auto trên Play Console và qua review (M4), Android Automotive OS (M5).
 
 > Ngày lập: 2026-11-01 · Mốc code: `main` @ `ff429e9` (sau PR #55) · Liên quan: roadmap G5 (`docs/in-progress/research/feature-roadmap-ai-growth.md`), backlog "Android Auto `MediaLibraryService` + `onPlayFromSearch`" và policy #19 (`docs/in-progress/policy/store-policy-review.md`).
@@ -196,8 +197,8 @@ PowerShell: `& "$env:LOCALAPPDATA\Android\Sdk\extras\google\auto\desktop-head-un
 
 **Khai báo và build**
 - [x] `PlayerSessionService` là `MediaLibraryService`, intent-filter `MediaLibraryService` + `MediaBrowserService`
-- [x] `automotive_app_desc.xml` với `<uses name="media"/>` + meta-data `com.google.android.gms.car.application`
-- [x] Icon thông báo cho Auto (`com.google.android.gms.car.notification.SmallIcon`)
+- [x] `automotive_app_desc.xml` với `<uses name="media"/>`
+- [ ] Meta-data `com.google.android.gms.car.application` + `com.google.android.gms.car.notification.SmallIcon` — gỡ ngày 29/11 sau khi bị từ chối, khai báo lại ở M4
 - [x] Caller Android Auto/AAOS/Assistant được nhận trong `onGetSession`
 - [x] `./gradlew :app:assembleDebug` và `:sharedPlayer:testDebugUnitTest` qua
 
