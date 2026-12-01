@@ -44,3 +44,6 @@ iosApp/Config/Firebase/*/GoogleService-Info.plist
 # Firebase CLI logs
 firebase-debug.log
 *-debug.log
+
+# Signing secrets
+keystore.properties
